@@ -1,391 +1,371 @@
-# Verse Roots 📖✨
+# 🙏 VERSE ROOTS 📖
 
-A deep Bible study companion featuring spiritual etymology, original language insights, and multi-source theological commentary. Built with React, Node.js, and designed to integrate with multiple Scripture APIs.
+## A Cry from the Heart: Deep Scripture Study for the Hungry Soul
 
-## Features
+---
 
-- **📖 Multiple Bible Translations** - Search and study from various translations
-- **🔤 Spiritual Etymology** - Explore Hebrew, Greek, and Aramaic word roots
-- **💡 Theological Commentary** - Access insights from biblical scholars
-- **🌐 API-Ready Architecture** - Scaffolded to integrate multiple data sources
-- **🎨 Beautiful, Accessible UI** - Modern design with warm, inviting aesthetics
-- **📱 Fully Responsive** - Works seamlessly on desktop, tablet, and mobile
+This is not just another Bible app.
 
-## Project Structure
+This is a tool for **seekers**. For those who wake up in the middle of the night, mind burning with questions about God's Word. For warriors in prayer who refuse the shallow. For students of Scripture who want to **feel** the power behind every word.
 
-```
-verse-translator/
-├── src/
-│   ├── components/
-│   │   ├── VerseSearch.jsx      # Search interface with options
-│   │   ├── VerseDisplay.jsx     # Main verse display component
-│   │   ├── EtymologyPanel.jsx   # Etymology and word study
-│   │   └── CommentaryPanel.jsx  # Theological commentary
-│   ├── App.jsx                  # Main app container
-│   ├── App.css                  # Styling
-│   ├── index.jsx                # React entry point
-│   └── index.css                # Global styles
-├── server.js                    # Express backend with API integration
-├── package.json                 # Dependencies and scripts
-├── vite.config.js              # Vite bundler configuration
-├── index.html                  # HTML entry point
-├── .env.example                # Environment variables template
-└── README.md                   # This file
-```
+**Verse Roots** is built on a simple truth: When God spoke, He spoke *precisely*. Every word matters. Every syllable carries weight. The Hebrew. The Greek. The Aramaic. They all sing with meaning that gets lost in translation.
+
+We built this to help you dig deeper. To scratch the surface and find what's underneath. To ask hard questions and get real answers.
+
+---
+
+## What This Is
+
+A **complete Bible study companion** that combines three things:
+
+### 1. **Real Bible Text** 📖
+Not locked behind paywalls or corporate gates. Public domain Scripture—the KJV, the Berean Study Bible, the Majority Text—*yours to explore freely*. Three translations. Three perspectives. Three windows into God's truth.
+
+### 2. **AI-Powered Insight** 🤖
+OpenAI's GPT-4 trained to understand Scripture like a scholar—warm, scholarly, unapologetic about faith. Ask it anything. Get thoughtful answers grounded in biblical truth, not cultural compromise.
+
+### 3. **Etymology That Wakes You Up** 🔤
+Stop glossing over words. Find out what **ἀγάπη** (*agapē*) really means. Understand why the writer chose a specific Hebrew word. Discover the spiritual force behind every translation choice.
+
+---
+
+## Features That Matter
+
+✨ **Three Major Bible Translations**
+- **KJV** - Traditional beauty, word-for-word precision
+- **BSB** - Modern clarity for today's reader
+- **MNTB** - Byzantine perspective, textual alternative
+
+🔀 **Side-by-Side Comparison**
+See how different traditions translate the same truth. Watch theological nuances emerge.
+
+🤖 **Ask It Anything**
+- "What does this verse mean in the original Greek?"
+- "How should I apply this to my life today?"
+- "Why did the translators choose that word?"
+
+🔍 **Etymology Deep Dives**
+Strong's numbers meet spiritual significance. Word roots become spiritual weapons.
+
+📱 **Beautiful, Responsive Design**
+Whether you're in a coffeehouse, on the road, or kneeling in your bedroom—this works seamlessly.
+
+💾 **Works Offline**
+God doesn't require WiFi. Key verses are always available.
+
+---
 
 ## Getting Started
 
-### Prerequisites
-- Node.js 16+ and npm/yarn
-- Basic understanding of React and Express
+### What You Need
+- Node.js 16+ (the foundation)
+- An OpenAI API key (for the AI analysis—get one free from [OpenAI](https://openai.com/api))
+- A hunger for Scripture
 
-### Installation
+### Installation (It's Easy)
 
-1. **Clone or navigate to the project:**
 ```bash
-cd "verse translator"
-```
+# Navigate to the project
+git clone https://github.com/Joshbrooks237/verse-roots.git
+cd verse-roots
 
-2. **Install dependencies:**
-```bash
+# Install everything
 npm install
-```
 
-3. **Set up environment variables:**
-```bash
+# Create your .env file
 cp .env.example .env
-# Edit .env with your API keys
+
+# Add your OpenAI key to .env:
+# OPENAI_API_KEY=your_key_here
 ```
 
-4. **Start the development environment:**
+### Running It
 
-**Terminal 1 - Backend Server:**
 ```bash
+# Terminal 1: Backend server
 npm run server
-# Server will run on http://localhost:5000
-```
 
-**Terminal 2 - Frontend Dev Server:**
-```bash
+# Terminal 2: Frontend
 npm run dev
-# Frontend will run on http://localhost:3000
+
+# Open browser
+# http://localhost:3000
 ```
 
-5. **Open your browser:**
-Navigate to `http://localhost:3000`
+That's it. You're in.
 
-## API Integration Guide
+---
 
-### Current Architecture
+## How to Use It
 
-The backend is structured with service layers ready for integration:
+### 1. Search a Verse
+Type `John 3:16` or any reference. Hit search.
 
-#### 1. **Bible API Service** (`server.js` lines 23-35)
-Handles Bible text retrieval and searching
-- **Provider**: scripture.api.bible or similar
-- **Key Functions**:
-  - `getVerse(bookId, chapter, verse)` - Fetch specific verse
-  - `searchVerses(query)` - Search across all verses
+### 2. Choose Your Translation
+KJV for tradition. BSB for clarity. MNTB for alternative perspective.
 
-#### 2. **Strong's Concordance Service** (`server.js` lines 37-55)
-Provides etymology and original language data
-- **Key Functions**:
-  - `getHebrewWord(strongsNumber)` - OT Hebrew etymology
-  - `getGreekWord(strongsNumber)` - NT Greek etymology
-  - `getEtymology(strongsNumber)` - Full word analysis
+### 3. Analyze with AI
+Click the `🤖 AI Analysis` tab. Ask questions. Get answers grounded in Scripture.
 
-#### 3. **Commentary Service** (`server.js` lines 57-67)
-Theological insights and explanations
-- **Key Functions**:
-  - `getCommentary(bookId, chapter, verse)` - Scholar commentary
+### 4. Compare Translations
+Click `+ Compare Translations`. See all three side-by-side. Watch truth refract through different lenses.
 
-#### 4. **Original Language Service** (`server.js` lines 69-81)
-Raw Hebrew, Greek, and Aramaic text
-- **Key Functions**:
-  - `getHebrewText(bookId, chapter, verse)` - Original OT text
-  - `getGreekText(bookId, chapter, verse)` - Original NT text
+### 5. Go Deeper
+Explore etymology. Check cross-references. Let the Holy Spirit speak through the data.
 
-### Recommended Bible APIs
+---
 
-1. **Bible API (bible.com/api)**
-   - Free tier available
-   - Multiple translations
-   - Good documentation
+## The Three Translations Explained
 
-2. **api.scripture.api.bible**
-   - Comprehensive
-   - High quality data
-   - Requires registration
+### KJV - King James Version (1611)
+*The traditional road. Word-for-word precision.*
 
-3. **OpenBible API**
-   - Lightweight
-   - Good for searching
+**When to use:**
+- Memorization (familiar to many)
+- Formal study
+- Traditional settings
+- When beauty of language matters
 
-### Recommended Etymology Sources
+**Example:** "For God so loved the world, that he gave his only begotten Son..."
 
-1. **Blue Letter Bible API**
-   - Strong's integration
-   - Hebrew and Greek
-   - Well-maintained
+The formality. The weight. The *thou* and *thee*. This is Scripture that demands respect.
 
-2. **Logos Bible Software API**
-   - Professional grade
-   - Extensive commentaries
-   - Premium service
+---
 
-3. **abiblez.com**
-   - Free Strong's data
-   - Good for learning
+### BSB - Berean Study Bible
+*The modern scholar's path. Clear and detailed.*
 
-### Implementing a Service
+**When to use:**
+- Deep study
+- Academic research
+- Understanding original intent
+- When clarity meets scholarship
 
-Example: Connecting the Bible API service
+**Example:** "For God so loved the world that He gave His one and only Son..."
 
-```javascript
-// server.js - Update bibleApiService.getVerse()
+Modern English. Scholarly precision. The notes that help you understand *why* the translator chose each word.
 
-bibleApiService.getVerse = async (bookId, chapter, verse) => {
-  try {
-    const response = await fetch(
-      `${bibleApiService.baseURL}/verses/${bookId}.${chapter}.${verse}`,
-      {
-        headers: {
-          'api-key': bibleApiService.apiKey
-        }
-      }
-    );
-    const data = await response.json();
-    return {
-      text: data.content,
-      translation: data.version,
-      reference: `${bookId} ${chapter}:${verse}`
-    };
-  } catch (error) {
-    console.error('Bible API Error:', error);
-    return null;
-  }
-};
-```
+---
 
-## API Endpoints
+### MNTB - Majority Text Bible
+*The alternative way. Byzantine tradition.*
 
-### Frontend Routes (React Router ready for expansion)
-- `GET /` - Main app
-- `GET /api/verse/:reference` - Get verse with metadata
-- `GET /api/search?q=query` - Search verses
-- `GET /api/etymology/:strongsNumber` - Word etymology
-- `GET /api/commentary/:reference` - Commentary data
+**When to use:**
+- Textual criticism
+- Understanding manuscript traditions
+- Comparing perspectives
+- When you want the "other side"
 
-### Response Formats
+**Example:** "For God so loved the world, that he gave his only begotten Son..."
 
-**Verse Response:**
-```json
+Different Greek manuscripts. Different perspective. Valid. Scholarly. Important for thorough study.
+
+---
+
+## The Technology Behind the Fire
+
+### Frontend
+**React** - Components that move fast and think smart
+**Vite** - Bundler that doesn't waste your time
+**CSS3** - Styling that respects Scripture with beauty
+
+### Backend
+**Express.js** - Simple. Powerful. Gets out of your way.
+**OpenAI** - GPT-4 trained to understand Scripture
+**Bible APIs** - Public domain text, always free
+
+### Architecture
+Built to expand. Add new APIs. New translations. New features. The structure grows with your vision.
+
+---
+
+## API Endpoints (For Developers)
+
+```bash
+# Get a verse
+GET /api/verse/John%203:16?translation=KJV
+
+# Analyze with AI
+POST /api/analyze-verse
 {
   "reference": "John 3:16",
   "text": "For God so loved the world...",
-  "translation": "NIV",
-  "originalLanguage": {
-    "language": "Greek",
-    "text": "ἠγάπησεν ὁ θεός",
-    "transliteration": "ēgápēsen ho theós"
-  },
-  "etymology": [],
-  "commentary": {},
-  "metadata": {
-    "fetchedAt": "2024-01-26T12:00:00Z"
-  }
+  "originalLanguage": "Greek"
 }
-```
 
-**Etymology Response:**
-```json
+# Ask a question
+POST /api/ask-question
 {
-  "strongsNumber": "G25",
-  "originalTerm": "ἀγαπάω",
-  "transliteration": "agapaō",
-  "literalMeaning": "to love, to show affection",
-  "nuance": "divine love - unconditional, sacrificial",
-  "usageInScripture": [
-    "John 3:16 - God's love for the world",
-    "1 John 4:8 - God is love"
-  ],
-  "spiritualSignificance": "Represents God's perfect, self-giving love"
+  "reference": "John 3:16",
+  "text": "For God so loved the world...",
+  "question": "What does this mean in context?"
 }
+
+# Search
+GET /api/search?q=love
 ```
 
-## Design Principles
+Full API docs in `API-INTEGRATION.md`.
 
-The application follows these Verse Roots principles:
+---
 
-### Tone & Messaging
-- 🎯 Warm, encouraging, and accessible
-- 📚 Faithful to Scripture
-- 🧠 Clear and educational
-- ❌ Never dogmatic or controversial
+## Documentation
 
-### Content Structure
-- Short, focused explanations (under 150 words)
-- Simple, modern English
-- Clear formatting (bullets, lists)
-- Personal takeaways and applications
-- Proper sourcing and attribution
+Start here based on your need:
 
-### User Experience
-- Intuitive navigation
-- Fast response times
-- Beautiful typography
-- Accessible colors and contrast
-- Mobile-first responsive design
+📖 **New Here?**
+→ Read `START-HERE.md`
 
-## Development Roadmap
+⚡ **Want It Running Fast?**
+→ Read `QUICKSTART.md`
 
-### Phase 1: API Integration (Current)
-- [ ] Integrate primary Bible API
-- [ ] Connect Strong's service
-- [ ] Wire up commentary provider
-- [ ] Test data flow
+🤖 **AI Features?**
+→ Read `OPENAI-INTEGRATION.md`
 
-### Phase 2: Enhanced Features
-- [ ] User authentication
-- [ ] Study notes and bookmarks
-- [ ] Verse comparison views
-- [ ] Search history
+📚 **Bible Data?**
+→ Read `BIBLE-INTEGRATION.md`
 
-### Phase 3: Advanced Features
-- [ ] Topical studies
-- [ ] Word frequency analysis
-- [ ] Study plans
-- [ ] Community features
+🔀 **Translations?**
+→ Read `TRANSLATIONS-GUIDE.md`
 
-## Technologies Used
+🏗️ **Architecture?**
+→ Read `DEVELOPMENT.md`
 
-### Frontend
-- **React 18** - UI library
-- **Vite** - Build tool
-- **CSS3** - Styling with custom properties
+---
 
-### Backend
-- **Node.js** - Runtime
-- **Express** - Web framework
-- **Axios** - HTTP client
-- **CORS** - Cross-origin requests
-- **Helmet** - Security headers
+## Philosophy
 
-### Dev Tools
-- **ESLint** - Code quality
-- **Prettier** - Code formatting
-- **Tailwind** - Utility CSS (optional enhancement)
+This tool is built on conviction:
 
-## Configuration
+✊ **God's Word is not locked away**
+Public domain Scripture. Free APIs. No paywalls. God's truth belongs to everyone.
 
-### Environment Variables
+✊ **Translation matters**
+Every word choice carries theology. Compare. Analyze. Understand why translators chose what they chose.
 
-Create a `.env` file based on `.env.example`:
+✊ **AI can serve Scripture**
+When trained with respect for the Bible, AI becomes a tool for deeper understanding—not replacement for the Spirit, but aid to study.
 
-```env
-# Bible API
-BIBLE_API_URL=https://api.provider.com
-BIBLE_API_KEY=your_key_here
+✊ **Etymology is spiritual**
+The original languages weren't accidents. Hebrew and Greek were chosen by God. The roots matter. The nuances matter. You need to see them.
 
-# Strong's Service
-STRONGS_API_URL=https://strongs.provider.com
-STRONGS_API_KEY=your_key_here
+✊ **Beauty and function aren't enemies**
+Study should be beautiful. The interface reflects the glory of what we're studying.
 
-# Commentary
-COMMENTARY_API_URL=https://commentary.provider.com
-COMMENTARY_API_KEY=your_key_here
+---
 
-# Original Language
-LANG_API_URL=https://language.provider.com
-LANG_API_KEY=your_key_here
+## What's Next?
 
-# Server
-PORT=5000
-NODE_ENV=development
-```
+Phase 1: ✅ COMPLETE
+- Real Bible text
+- Three translations
+- AI analysis
+- Beautiful UI
 
-## Scripts
+Phase 2: COMING
+- Etymology APIs (Strong's)
+- Commentary integrations
+- Original language interlinears
+- Textual notes and variants
 
-```bash
-# Start development frontend
-npm run dev
+Phase 3: FUTURE
+- User accounts (save your studies)
+- Study plans and guides
+- Community features (share insights)
+- Mobile apps (iOS/Android)
 
-# Start backend server
-npm run server
-
-# Build for production
-npm run build
-
-# Preview production build
-npm run preview
-
-# Lint code
-npm run lint
-
-# Format code
-npm run format
-```
-
-## Performance Considerations
-
-1. **API Caching** - Cache frequently accessed verses
-2. **Lazy Loading** - Load etymology/commentary on demand
-3. **Pagination** - For search results
-4. **Compression** - Enable gzip on server
-5. **CDN** - Serve static assets from CDN
-
-## Security Best Practices
-
-1. ✅ API keys stored in `.env`
-2. ✅ Helmet.js for security headers
-3. ✅ CORS configured
-4. ✅ Input validation ready
-5. ✅ Rate limiting (to implement)
-
-## Browser Support
-
-- Chrome/Edge 90+
-- Firefox 88+
-- Safari 14+
-- Mobile browsers (iOS Safari, Chrome Mobile)
+---
 
 ## Contributing
 
-When adding new features:
+This is open source. If you want to build on it:
 
-1. Follow the existing component structure
-2. Maintain the warm, accessible tone
-3. Update documentation
-4. Test across devices
-5. Keep API integrations modular
+1. **Fork the repo**
+2. **Create a feature branch**
+3. **Keep the philosophy**—beauty, accuracy, and accessibility
+4. **Submit a pull request**
+
+We'll review it. We'll discuss it. We'll make it better together.
+
+---
+
+## Requirements
+
+- **Node.js** 16+
+- **npm** or **yarn**
+- **OpenAI API key** (free tier available)
+- **A Bible** (the physical kind or digital)
+- **A willing heart**
+
+---
+
+## Troubleshooting
+
+### "Verse not found"
+Check your format: `John 3:16` not `John3:16`
+
+### "API timeout"
+Internet connection issue or API overload. Refresh.
+
+### "OpenAI not working"
+Check your API key in `.env`. Verify account has credits.
+
+### "Still stuck?"
+Check the server logs (Terminal 1) and browser console (F12).
+
+---
 
 ## License
 
-This project is open source and available under the MIT License.
+MIT. Use it. Build on it. Share it. Keep the Spirit of God free.
+
+---
+
+## The Real Thing
+
+This project exists because **we believe Scripture matters**.
+
+Not as decoration. Not as cultural reference. As **living, breathing, transformative truth**.
+
+Every function. Every line of CSS. Every API call. Built to serve one purpose: **Help people encounter God's Word more deeply.**
+
+If this tool helps you understand one verse better, one Hebrew word deeper, one truth more clearly—then it's done its job.
+
+Study well. Think hard. Listen to the Spirit.
+
+---
 
 ## Resources
 
-### Bible Study Resources
+**Bible Study:**
 - [Blue Letter Bible](https://www.blueletterbible.org)
 - [Bible.com](https://www.bible.com)
 - [Logos Bible Software](https://www.logos.com)
 
-### API Documentation
-- [Scripture API Documentation](https://api.scripture.api.bible/docs)
-- [Strong's Concordance Data](https://www.blueletterbible.org/search/help)
+**Original Languages:**
+- [Strong's Concordance](https://www.blueletterbible.org/search/help)
+- [Greek Lexicon](https://www.biblestudytools.com/lexicons/greek)
+- [Hebrew Lexicon](https://www.biblestudytools.com/lexicons/hebrew)
 
-### Development
-- [React Documentation](https://react.dev)
-- [Express Documentation](https://expressjs.com)
-- [Vite Documentation](https://vitejs.dev)
-
-## Support & Questions
-
-For issues, questions, or suggestions:
-1. Check the API integration guide
-2. Review the component structure
-3. Test with the provided `.env.example`
+**Development:**
+- [React Docs](https://react.dev)
+- [Express Docs](https://expressjs.com)
+- [OpenAI API](https://openai.com/api)
 
 ---
 
-**Built with ❤️ for deep Scripture study**
+## Final Word
+
+*"All Scripture is given by inspiration of God, and is profitable for doctrine, for reproof, for correction, for instruction in righteousness." — 2 Timothy 3:16*
+
+Build this. Use this. Share this.
+
+Let the Word go forth.
+
+---
+
+**Built with ❤️ and 🙏 for those who hunger for God's truth.**
+
+*Not the polished truth. Not the safe truth. The raw, revolutionary, life-changing truth.*
+
+Go deeper. 📖✨
